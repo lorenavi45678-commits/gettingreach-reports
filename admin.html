@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ניהול הפקות – Getting Reach</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ec;--paper:#fff;--ink:#111;--mute:#6a6258;--line:#e4dccf;--soft:#f2ebe0;--deep:#8a5a2e;--wood:#be9a6d;--ok:#1f7a4a;--warn:#b4441f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Heebo,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:#000;color:#e9e1d6;position:sticky;top:0;z-index:20}
+.top .in{max-width:1200px;margin:auto;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:44px}
+.top nav{display:flex;gap:4px;margin-inline-start:12px}
+.top nav a{color:#cfc6b9;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px}
+.top nav a.on{background:#1e1b17;color:var(--wood)}
+.top .me{margin-inline-start:auto;font-size:14px;display:flex;gap:10px;align-items:center}
+.stripes{height:8px;background:repeating-linear-gradient(-55deg,#be9a6d 0 14px,#000 14px 28px)}
+main{max-width:1200px;margin:auto;padding:22px max(3vw,14px) 120px}
+h1{font-size:30px;font-weight:900;margin:0;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:800;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{background:#000;color:var(--wood);border-color:#000}
+.btn.solid{background:#000;color:var(--wood);border-color:#000}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}
+.btn.ghost{border-color:var(--line)}
+.btn.danger{border-color:var(--warn);color:var(--warn)}
+.btn.danger:hover{background:var(--warn);color:#fff}
+:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc .cl{font-size:14px;color:var(--deep);font-weight:700}
+.pc h3{margin:0;font-size:18px;line-height:1.3}
+.pc .dt{color:var(--mute);font-size:14px}
+.pc .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.chip.ok{background:#e3f2e9;color:var(--ok)}.chip.cm{background:#fbe6dd;color:var(--warn)}.chip.new{background:#000;color:var(--wood)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=date],input[type=time],input[type=url],input[type=tel],input[type=email],input[type=password],textarea{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:7px 10px;min-height:40px;font-size:16px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.panel .hint{color:var(--mute);font-size:14px;margin:-6px 0 12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.f label{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:3px}
+.f.wide{grid-column:1/-1}
+.rows{display:flex;flex-direction:column;gap:8px}
+.r{display:grid;gap:6px;align-items:start;background:var(--soft);border-radius:12px;padding:8px}
+.r .ctl{display:flex;gap:4px}
+.r .ctl button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.r .ctl button:hover{border-color:var(--ink)}
+.r input,.r select,.r textarea{min-height:36px;padding:5px 8px;font-size:15px}
+.r small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.add{margin-top:8px}
+.savebar{position:fixed;inset-inline:0;bottom:0;background:#000;color:#e9e1d6;z-index:20}
+.savebar .in{max-width:1200px;margin:auto;padding:10px max(3vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.savebar .st{margin-inline-end:auto;font-size:14px}
+.savebar .btn{border-color:#555;color:#e9e1d6}
+.savebar .btn.solid{background:var(--wood);color:#000;border-color:var(--wood)}
+.paste{border:2px dashed var(--wood);border-radius:14px;min-height:110px;padding:14px;background:#fffdf9;color:var(--mute);overflow:auto;max-height:200px}
+.paste:focus{outline:none;border-style:solid}
+.sc{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.sc summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary b{color:var(--wood);font-size:20px;min-width:1.5em}
+.sc summary .t{flex:1;font-weight:700}
+.sc .bd{padding:0 12px 12px;display:grid;gap:8px}
+.sc .prev{max-height:240px;overflow:auto;font-size:14px;background:var(--soft);border-radius:10px;padding:10px}
+.sc .prev h5{margin:8px 0 2px;font-size:14px}
+.sc .prev p{margin:0 0 6px}
+.fb{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px}
+.fb .n{font-weight:900;color:var(--wood);font-size:18px}
+.fb .c{white-space:pre-wrap;background:#fbe6dd;border-radius:10px;padding:8px 10px;margin-top:4px}
+.tin{font:900 30px/1.2 Heebo,sans-serif;border:1.5px dashed var(--line);border-radius:12px;background:transparent;padding:4px 10px;min-width:min(32em,80vw);color:var(--ink)}
+.tin:hover{border-color:var(--wood)}.tin:focus{outline:none;border-style:solid;border-color:var(--wood);background:#fff}
+.slc{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.slc>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:10px 12px}
+.slc>summary::-webkit-details-marker{display:none}
+.slc .no{font-weight:900;color:var(--wood);min-width:1.6em}
+.slc .ty{font-size:12px;font-weight:700;background:var(--soft);border-radius:99px;padding:1px 9px;color:var(--mute)}
+.slc .tt{flex:1;font-weight:700}
+.slc .bd{padding:0 12px 12px;display:grid;gap:10px}
+.slc .ctl2{display:flex;gap:6px;flex-wrap:wrap}
+.login{max-width:380px;margin:12vh auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.login .hd{background:#000;padding:20px;text-align:center}.login .hd img{height:70px}
+.login form{padding:22px;display:grid;gap:12px}
+.err{color:var(--warn);font-weight:700;min-height:1.4em}
+.logo-prev{height:64px;max-width:200px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal .in{background:#fff;border-radius:16px;padding:22px;max-width:440px;width:100%;display:grid;gap:16px}
+.modal p{margin:0;font-size:16.5px;line-height:1.5}
+.modal .acts{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+.toast{position:fixed;inset-inline:0;bottom:70px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:#000;color:var(--wood);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.empty{color:var(--mute);padding:30px;text-align:center;background:var(--paper);border-radius:16px;border:1px dashed var(--line)}
+.linkbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:16px}
+.linkbox code{direction:ltr;font-size:14px;overflow-wrap:anywhere;flex:1}
+.cols-sched{grid-template-columns:7.5em 7.5em minmax(10em,2fr) 8.5em 5.5em minmax(7em,1fr) minmax(7em,1fr) minmax(8em,1.4fr) auto}
+.cols-people{grid-template-columns:minmax(8em,1fr) minmax(8em,1fr) minmax(8em,1fr) minmax(8em,1fr) auto}
+.cols-props{grid-template-columns:minmax(10em,2fr) 5em 7em minmax(8em,1.5fr) auto}
+.cols-2{grid-template-columns:minmax(8em,1fr) minmax(10em,2fr) auto}
+.cols-dress{grid-template-columns:minmax(8em,1fr) minmax(12em,2.5fr) 6em auto}
+@media(max-width:900px){.r[class*=cols-]{grid-template-columns:repeat(2,minmax(0,1fr))}.r .ctl{grid-column:1/-1;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/parse-scripts.js"></script>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); };
+const DAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+const fmtDate = d => { const x = new Date(d + "T00:00:00"); return isNaN(x) ? "ללא תאריך" : `יום ${DAYS[x.getDay()]}, ${x.getDate()}.${x.getMonth() + 1}.${x.getFullYear()}`; };
+const pubUrl = p => `${location.origin}/p/${p.token}/${p.slug}`;
+
+async function api(path, opts = {}) {
+  const r = await fetch("/api/" + path, { ...opts, headers: { "content-type": "application/json", ...(opts.headers || {}) }, body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "login") { showLogin(); throw new Error("לא מחובר"); }
+  if (!r.ok) throw new Error(data.error || "שגיאה");
+  return data;
+}
+function ask(msg, okLabel = "אישור", danger = false) {
+  return new Promise(res => {
+    const d = document.createElement("div"); d.className = "modal";
+    d.innerHTML = `<div class="in" role="alertdialog" aria-modal="true"><p></p><div class="acts"><button class="btn ${danger ? "danger" : "solid"}" data-r="1"></button><button class="btn ghost" data-r="0">ביטול</button></div></div>`;
+    d.querySelector("p").textContent = msg; d.querySelector('[data-r="1"]').textContent = okLabel;
+    const done = v => { d.remove(); removeEventListener("keydown", key); res(v); };
+    const key = e => { if (e.key === "Escape") done(false); };
+    d.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) done(b.dataset.r === "1"); else if (e.target === d) done(false); });
+    addEventListener("keydown", key); document.body.appendChild(d); d.querySelector('[data-r="1"]').focus();
+  });
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("הקישור הועתק"); }
+  catch (e) { toast("ההעתקה נחסמה – העתיקו מהשורה: " + text); }
+}
+
+let ME = "", CLIENTS = [], dirty = false, currentSave = null, lastHash = location.hash, SETTINGS = null;
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "s" && currentSave) { e.preventDefault(); currentSave(); } });
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- כניסה ----------
+function showLogin() {
+  app.innerHTML = `<div class="login"><div class="hd"><img src="/assets/logo.jpg" alt="Getting Reach"></div>
+   <form id="lf"><h2 style="margin:0">כניסה לניהול ההפקות</h2>
+    <div class="f"><label for="ln">שם משתמש</label><input type="text" id="ln" autocomplete="username" required></div>
+    <div class="f"><label for="lp">סיסמה</label><input type="password" id="lp" autocomplete="current-password" required></div>
+    <div class="err" id="le"></div><button class="btn solid" type="submit">כניסה</button></form></div>`;
+  $("#lf").addEventListener("submit", async e => {
+    e.preventDefault();
+    try { const r = await api("login", { method: "POST", body: { name: $("#ln").value.trim(), password: $("#lp").value } }); ME = r.name; route(); }
+    catch (er) { $("#le").textContent = er.message; }
+  });
+}
+
+function shell(active, inner) {
+  app.innerHTML = `<div class="top"><div class="in"><a href="#/"><img src="/assets/logo.jpg" alt="Getting Reach"></a>
+    <nav><a href="#/" class="${active === "p" ? "on" : ""}">הפקות</a><a href="#/clients" class="${active === "c" ? "on" : ""}">לקוחות</a><a href="#/reports" class="${active === "r" ? "on" : ""}">דוחות</a><a href="#/general" class="${active === "g" ? "on" : ""}">מסמך הפקה כללי</a></nav>
+    <div class="me">שלום ${esc(ME)} <button class="btn sm ghost" id="logout" style="color:#e9e1d6;border-color:#444">יציאה</button></div></div><div class="stripes"></div></div>
+    <main id="main">${inner}</main>`;
+  $("#logout").onclick = async () => { await api("logout", { method: "POST" }); ME = ""; showLogin(); };
+}
+
+// ---------- רשימת הפקות ----------
+async function viewProductions() {
+  shell("p", `<p>טוען…</p>`);
+  const [list, clients] = await Promise.all([api("productions"), api("clients")]);
+  CLIENTS = clients;
+  const cname = id => CLIENTS.find(c => c.id === id)?.name || "ללא לקוח";
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem("gr-seen") || "{}"); } catch (e) {}
+  const draw = (q = "", cid = "") => {
+    const items = list.filter(p => (!cid || p.clientId === cid) && (!q || (p.title + cname(p.clientId)).includes(q)));
+    $("#plist").innerHTML = items.length ? items.map(p => {
+      const isNew = p.lastFeedback && (!seen[p.id] || seen[p.id] < p.lastFeedback);
+      return `<div class="pc"><div class="cl">${esc(cname(p.clientId))}</div><h3>${esc(p.title)}</h3><div class="dt">${esc(p.date ? fmtDate(p.date) : "ללא תאריך")}${p.hidden ? " · מוסתר מהלקוח" : ""}</div>
+        <div>${p.scriptsCount ? `<span class="chip ok">${p.ok}/${p.scriptsCount} אושרו</span> ` : ""}${p.cm ? `<span class="chip cm">${p.cm} עם הערות</span> ` : ""}${isNew ? `<span class="chip new">תגובה חדשה</span>` : ""}</div>
+        <div class="row"><a class="btn sm solid" href="#/p/${p.id}">עריכה</a><button class="btn sm" data-copy="${esc(pubUrl(p))}">העתקת קישור</button><a class="btn sm ghost preview" href="${esc(pubUrl(p))}" target="_blank" rel="noopener">צפייה</a><button class="btn sm danger" data-delp="${esc(p.id)}" data-t="${esc(p.title)}">מחיקה</button></div></div>`;
+    }).join("") : `<div class="empty">${list.length ? "אין הפקות שמתאימות לסינון." : "עוד אין הפקות. מתחילים ב\"הפקה חדשה\"."}</div>`;
+  };
+  $("#main").innerHTML = `<div class="bar"><h1>הפקות</h1><div class="filters">
+     <input type="text" id="q" placeholder="חיפוש" style="width:12em"><select id="fc" style="width:12em"><option value="">כל הלקוחות</option>${CLIENTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select>
+     <button class="btn solid" id="newp">+ הפקה חדשה</button></div></div><div class="grid" id="plist"></div>`;
+  draw();
+  $("#q").oninput = () => draw($("#q").value.trim(), $("#fc").value);
+  $("#fc").onchange = () => draw($("#q").value.trim(), $("#fc").value);
+  $("#newp").onclick = newProduction;
+  $("#plist").addEventListener("click", async e => {
+    const b = e.target.closest("[data-delp]"); if (!b) return;
+    if (!(await ask(`למחוק את "${b.dataset.t}" כולל תגובות הלקוח? אי אפשר לשחזר.`, "מחיקה", true))) return;
+    await api("productions/" + b.dataset.delp, { method: "DELETE" });
+    list.splice(list.findIndex(x => x.id === b.dataset.delp), 1); draw($("#q").value.trim(), $("#fc").value); toast("נמחק");
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy); });
+// תצוגה ללקוח: קודם שומרים, ואז פותחים
+document.addEventListener("click", async e => {
+  const a = e.target.closest("a.preview"); if (!a) return;
+  e.preventDefault();
+  if (dirty && currentSave) { await currentSave(); if (dirty) return; }
+  if (window.GR_DEMO) { location.href = a.href; return; }
+  const w = window.open(a.href, "_blank"); if (w) { try { w.opener = null; } catch (er) {} } else location.href = a.href;
+});
+
+async function newProduction() {
+  if (!CLIENTS.length) { toast("קודם מוסיפים לקוח"); location.hash = "#/clients/new"; return; }
+  const cid = $("#fc")?.value || CLIENTS[0].id;
+  const c = CLIENTS.find(x => x.id === cid);
+  const g = await api("settings").catch(() => ({}));
+  const clone = x => JSON.parse(JSON.stringify(x || []));
+  const people = clone(g.people);
+  for (const x of c?.contacts || []) if (!people.some(y => y.name === x.name)) people.push({ role: x.role, name: x.name, phone: x.phone, src: "client" });
+  const facts = (g.facts || []).length ? clone(g.facts) : [{ k: "הפקה", v: "גטינג ריץ' בע״מ" }];
+  if (c?.parking) facts.push({ k: "חניה", v: c.parking, src: "client" });
+  const p = await api("productions", { method: "POST", body: {
+    clientId: cid, title: "יום צילום", date: "", location: c?.address || "", slug: c?.slug || "", autoSlug: true,
+    keys: (g.keys || []).length ? clone(g.keys) : [{ v: "", l: "הגעה והקמה" }, { v: "", l: "תחילת צילום" }, { v: "", l: "סרטונים" }, { v: "5–7", l: "ימי עסקים לגרסה ראשונה" }],
+    people, dress: [...clone(g.dress).map(d => ({ ...d, src: "general" })), ...clone(c?.dress).map(d => ({ ...d, src: "client" }))], facts, links: clone(g.links),
+    props: [], schedule: [], scripts: []
+  } });
+  location.hash = "#/p/" + p.id;
+}
+
+// דגשי לבוש ברירת מחדל: הכלליים (ממסמך ההפקה הכללי) + של הלקוח
+async function defaultDress(clientId) {
+  const g = await api("settings").catch(() => ({}));
+  const c = CLIENTS.find(x => x.id === clientId);
+  return [...(g.dress || []).map(d => ({ ...d, src: "general" })), ...(c?.dress || []).map(d => ({ ...d, src: "client" }))];
+}
+const dressKey = d => (d.title || "").trim() + "|" + (d.items || "").trim();
+// מאחד כרטיסים עם אותה כותרת (למשל "להימנע") ומוסיף רק דגשים שעוד לא קיימים
+function mergeDress(base, extra) {
+  const out = base.map(d => ({ ...d }));
+  for (const d of extra || []) {
+    const same = out.find(x => (x.title || "").trim() === (d.title || "").trim() && !!x.no === !!d.no);
+    if (!same) { out.push({ ...d }); continue; }
+    const lines = String(same.items || "").split("\n").map(x => x.trim()).filter(Boolean);
+    for (const l of String(d.items || "").split("\n").map(x => x.trim()).filter(Boolean)) if (!lines.includes(l)) lines.push(l);
+    same.items = lines.join("\n");
+  }
+  return out;
+}
+
+// ---------- עורך שורות ----------
+function rowsEditor(el, list, spec, cls, onChange) {
+  const draw = () => {
+    el.innerHTML = list.map((row, i) => `<div class="r ${cls}" data-i="${i}">${spec.map(f => {
+      const v = row[f.k] ?? "";
+      const id = `${cls}-${i}-${f.k}`;
+      let ctl;
+      if (f.type === "select") ctl = `<select id="${id}" data-k="${f.k}">${f.opts.map(([ov, ol]) => `<option value="${ov}" ${String(v) === ov ? "selected" : ""}>${ol}</option>`).join("")}</select>`;
+      else if (f.type === "check") ctl = `<input type="checkbox" id="${id}" data-k="${f.k}" ${v ? "checked" : ""} style="width:22px;height:22px">`;
+      else if (f.type === "area") ctl = `<textarea id="${id}" data-k="${f.k}" rows="3">${esc(v)}</textarea>`;
+      else ctl = `<input type="${f.type || "text"}" id="${id}" data-k="${f.k}" value="${esc(v)}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ""}>`;
+      return `<div><small><label for="${id}">${esc(f.label)}</label></small>${ctl}</div>`;
+    }).join("")}<div class="ctl" style="padding-top:16px"><button type="button" data-a="up" title="למעלה" aria-label="הזזה למעלה">↑</button><button type="button" data-a="down" title="למטה" aria-label="הזזה למטה">↓</button><button type="button" data-a="del" title="מחיקה" aria-label="מחיקה">✕</button></div></div>`).join("");
+  };
+  el.addEventListener("input", e => {
+    const r = e.target.closest(".r"); if (!r || !e.target.dataset.k) return;
+    list[+r.dataset.i][e.target.dataset.k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; onChange();
+  });
+  el.addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") el.dispatchEvent(new Event("input", { bubbles: true })); });
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    const i = +b.closest(".r").dataset.i;
+    if (b.dataset.a === "del") list.splice(i, 1);
+    if (b.dataset.a === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+    if (b.dataset.a === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+    draw(); onChange();
+  });
+  draw();
+  return { add(row) { list.push(row); draw(); onChange(); el.querySelector(".r:last-child input,.r:last-child select")?.focus(); }, redraw: draw };
+}
+
+function saveBar(label, onSave, extra = "") {
+  const d = document.createElement("div");
+  d.className = "savebar";
+  d.innerHTML = `<div class="in"><span class="st" id="sst">${esc(label)}</span>${extra}<button class="btn solid" id="sbtn">שמירה</button></div>`;
+  document.body.appendChild(d);
+  $("#sbtn").onclick = onSave;
+  currentSave = onSave;
+  const set = (txt, isDirty) => { dirty = isDirty; $("#sst").textContent = txt; };
+  return set;
+}
+
+// ---------- עריכת הפקה ----------
+async function viewProduction(id) {
+  document.querySelectorAll(".savebar").forEach(x => x.remove());
+  shell("p", `<p>טוען…</p>`);
+  const [p, clients] = await Promise.all([api("productions/" + id), api("clients")]);
+  CLIENTS = clients;
+  const fb = p.feedback || {}; delete p.feedback;
+  try { const seen = JSON.parse(localStorage.getItem("gr-seen") || "{}"); seen[p.id] = new Date().toISOString(); localStorage.setItem("gr-seen", JSON.stringify(seen)); } catch (e) {}
+  for (const k of ["keys", "links", "schedule", "people", "dress", "props", "facts", "scripts"]) p[k] = p[k] || [];
+  const fbItems = [...(p.scripts || []).map(s => [String(s.n), s.title]), ["general", "הערה כללית"]].filter(([k]) => fb[k] && (fb[k].v || fb[k].c));
+  $("#main").innerHTML = `
+   <div class="bar"><div><a href="#/" style="color:var(--mute);text-decoration:none">← כל ההפקות</a><label for="ptitle" style="display:block;font-size:13.5px;color:var(--mute);font-weight:700;margin-top:6px">שם ההפקה (אפשר לשנות כאן)</label><input id="ptitle" class="tin" type="text" value="${esc(p.title)}" placeholder="כתבי כאן את שם ההפקה"></div>
+    <div class="filters"><button class="btn sm" id="dup">שכפול</button><button class="btn sm danger" id="del">מחיקה</button></div></div>
+   <div class="linkbox"><b>הקישור ללקוח:</b><code id="plink">${esc(pubUrl(p))}</code><button class="btn sm solid" data-copy="${esc(pubUrl(p))}" id="cplink">העתקה</button><a class="btn sm preview" href="${esc(pubUrl(p))}" target="_blank" rel="noopener">פתיחה</a></div>
+   ${fbItems.length ? `<div class="panel"><h2>תגובות הלקוח</h2>${fbItems.map(([k, t]) => { const f = fb[k]; return `<div class="fb"><div class="n">${k === "general" ? "•" : esc(k)}</div><div><b>${esc(t)}</b> ${f.v === "ok" ? '<span class="chip ok">אושר</span>' : f.v === "cm" ? '<span class="chip cm">הערות</span>' : ""} <span style="color:var(--mute);font-size:13px">${esc(f.name || "")} · ${f.at ? new Date(f.at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : ""}</span>${f.c ? `<div class="c">${esc(f.c)}</div>` : ""}</div></div>`; }).join("")}</div>` : ""}
+   <div class="panel" style="border:2px solid var(--wood)"><h2>מילוי אוטומטי</h2><p class="hint">מדביקים קישורים למסמכים ולגיליונות של ההפקה (ואפשר גם מייל), ו־Claude ממלא לבד את הלו״ז, הצוות, הלבוש, האביזרים והתסריטים – ומחבר כל משבצת בלו״ז לתסריטים שלה. המסמך צריך להיות משותף: "כל מי שיש לו את הקישור – צופה".</p>
+    <div class="fields"><div class="f wide"><label for="afl">קישורים לגוגל דוקס או גוגל שיטס – קישור בכל שורה (מסמך הפקה, לו״ז בשיטס, תסריטים…)</label><textarea id="afl" dir="ltr" rows="3" placeholder="https://docs.google.com/document/d/…&#10;https://docs.google.com/spreadsheets/d/…">${esc((p.sourceUrls || [p.prodDocUrl, p.docUrl]).filter(Boolean).join("\n"))}</textarea></div>
+    <div class="f wide"><label for="aft">טקסט נוסף (לא חובה) – למשל המייל עם הלו״ז, הצוות ודגשי הלבוש</label><textarea id="aft" rows="4"></textarea></div></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn solid" id="afb" type="button">מילוי אוטומטי</button><span id="afs" style="color:var(--mute)"></span></div>
+    ${p.lastAutofill ? `<p class="hint" style="margin:12px 0 0">מולא אוטומטית ב־${esc(new Date(p.lastAutofill.at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }))}. ${(p.lastAutofill.missing || []).length ? `<b style="color:var(--warn)">כדאי להשלים:</b> ${esc(p.lastAutofill.missing.join(" · "))}` : "נמצאו כל הפרטים."}</p>` : ""}</div>
+   <div class="panel"><h2>פרטים כלליים</h2><div class="fields">
+    <div class="f"><label for="fcl">לקוח</label><select id="fcl">${CLIENTS.map(c => `<option value="${esc(c.id)}" ${c.id === p.clientId ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
+    <div class="f"><label for="ftt">שם ההפקה</label><input type="text" id="ftt" value="${esc(p.title)}"></div>
+    <div class="f"><label for="fdt">תאריך יום הצילום</label><input type="date" id="fdt" value="${esc(p.date)}"></div>
+    <div class="f"><label for="flc">מיקום</label><input type="text" id="flc" value="${esc(p.location)}"></div>
+    <div class="f"><label for="fsl">סוף הקישור (באנגלית)</label><input type="text" id="fsl" value="${esc(p.slug)}" dir="ltr"></div>
+    <div class="f"><label for="fsg">מסמך Welcome ("איך זה עובד")</label><select id="fsg"><option value="0">לא מוצג ללקוח</option><option value="1" ${p.showGuide === true ? "selected" : ""}>מוצג ללקוח</option></select></div>
+    <div class="f"><label for="fhd">מצב</label><select id="fhd"><option value="">גלוי ללקוח</option><option value="1" ${p.hidden ? "selected" : ""}>מוסתר (טיוטה)</option></select></div>
+    <div class="f wide"><label for="fin">הערות פנימיות (הלקוח לא רואה)</label><textarea id="fin">${esc(p.internalNotes)}</textarea></div>
+   </div></div>
+   <div class="panel"><h2>נתונים בולטים</h2><p class="hint">מופיעים בגדול בראש הדף. שורה ריקה לא תוצג.</p><div class="rows" id="e-keys"></div><button class="btn sm add" id="a-keys">+ נתון</button></div>
+   <div class="panel"><h2>קישורים מהירים</h2><p class="hint">תסריטים, רשימת B-roll, ניווט בוויז… (קישור שמתחיל ב-https)</p><div class="rows" id="e-links"></div><button class="btn sm add" id="a-links">+ קישור</button></div>
+   <div class="panel"><h2>לו״ז</h2><div class="rows" id="e-sched"></div><button class="btn sm add" id="a-sched">+ שורה בלו״ז</button></div>
+   <div class="panel"><h2>פרטי ההפקה</h2><div class="rows" id="e-facts"></div><button class="btn sm add" id="a-facts">+ פרט</button></div>
+   <div class="panel"><h2>צוות ומשתתפים</h2><div class="rows" id="e-people"></div><button class="btn sm add" id="a-people">+ איש צוות</button> <button class="btn sm ghost add" id="l-people">טעינת אנשי הקשר של הלקוח</button></div>
+   <div class="panel"><h2>דגשי לבוש</h2><p class="hint">כל כרטיס: כותרת + שורה לכל דגש. סמנו "להימנע" לכרטיס אדום.</p><div class="rows" id="e-dress"></div><button class="btn sm add" id="a-dress">+ כרטיס</button> <button class="btn sm ghost add" id="l-dress">טעינת דגשי הלקוח</button> <button class="btn sm ghost add" id="g-dress-load">טעינת דגשי הלבוש הכלליים</button></div>
+   <div class="panel"><h2>ציוד ואביזרים</h2><div class="rows" id="e-props"></div><button class="btn sm add" id="a-props">+ פריט</button>
+    <div class="f" style="margin-top:10px"><label for="fpn">הערה מתחת לטבלה</label><input type="text" id="fpn" value="${esc(p.propsNote)}" placeholder="פריטים באחריות הלקוח – נא להכין עד יום לפני הצילום"></div></div>
+   <div class="panel"><h2>תוכן לאישור (תסריטים / שאלות / סרטונים)</h2>
+    <div class="fields" style="margin-bottom:12px"><div class="f"><label for="fil">איך קוראים לכל פריט</label><input type="text" id="fil" value="${esc(p.itemLabel || "תסריט")}" placeholder="תסריט / שאלה / סרטון"></div>
+    <div class="f"><label for="fcl2">ובלשון רבים (שם הלשונית ללקוח)</label><input type="text" id="fcl2" value="${esc(p.contentLabel || "תסריטים")}" placeholder="תסריטים / שאלות / סרטונים"></div></div><p class="hint">פותחים את מסמך התסריטים בגוגל דוקס, מסמנים הכל (Ctrl+A), מעתיקים ומדביקים בתיבה. כל תסריט צריך להתחיל במספר: "1. כותרת", "2. כותרת"…</p>
+    <div class="paste" id="paste" contenteditable="true" role="textbox" aria-label="הדבקת תסריטים">הדביקו כאן את מסמך התסריטים</div>
+    <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap"><span id="pinfo" style="color:var(--mute)">${p.scripts.length ? `${p.scripts.length} תסריטים שמורים` : "אין עדיין תסריטים"}</span>${p.scripts.length ? `<button class="btn sm danger" id="clrs">מחיקת כל התסריטים</button>` : ""}</div>
+    <div id="slist"></div></div>`;
+
+  const set = saveBar("הכל שמור", save, `<a class="btn preview" href="${esc(pubUrl(p))}" target="_blank" rel="noopener">תצוגה ללקוח</a>`);
+  const changed = () => set("יש שינויים שלא נשמרו", true);
+  const bind = (sel, key, fn = v => v) => $(sel).addEventListener("input", e => { p[key] = fn(e.target.value); changed(); });
+  $("#ptitle").addEventListener("input", e => { p.title = e.target.value; $("#ftt").value = p.title; changed(); });
+  $("#ftt").addEventListener("input", e => { $("#ptitle").value = e.target.value; });
+  bind("#fcl", "clientId"); bind("#fil", "itemLabel"); bind("#fcl2", "contentLabel"); bind("#ftt", "title"); bind("#fdt", "date"); bind("#flc", "location"); bind("#fsl", "slug"); bind("#fin", "internalNotes"); bind("#fpn", "propsNote");
+  $("#fhd").addEventListener("change", e => { p.hidden = !!e.target.value; changed(); });
+  $("#fsg").addEventListener("change", e => { p.showGuide = e.target.value === "1"; changed(); });
+  const slugFor = () => { const c = CLIENTS.find(x => x.id === p.clientId); const base = (c?.slug || "").trim() || "production"; const d = p.date ? new Date(p.date + "T00:00:00") : null; return base + (d && !isNaN(d) ? `-${d.getDate()}-${d.getMonth() + 1}` : ""); };
+  const applyClient = (oldId) => {
+    const oc = CLIENTS.find(x => x.id === oldId), c = CLIENTS.find(x => x.id === p.clientId);
+    const fromOld = (arr, test) => arr.filter(x => x.src === "client" || test(x));
+    // מוציאים את מה שהגיע מהלקוח הקודם
+    const oldNames = new Set((oc?.contacts || []).map(x => x.name));
+    const oldDress = new Set((oc?.dress || []).map(d => d.title + "|" + d.items));
+    for (const x of fromOld(p.people, x => oldNames.has(x.name))) p.people.splice(p.people.indexOf(x), 1);
+    for (const x of fromOld(p.dress, d => oldDress.has(d.title + "|" + d.items))) p.dress.splice(p.dress.indexOf(x), 1);
+    for (const x of fromOld(p.facts, f => f.k === "חניה" && f.v === oc?.parking)) p.facts.splice(p.facts.indexOf(x), 1);
+    // מוסיפים את פרטי הלקוח החדש
+    for (const x of c?.contacts || []) if (!p.people.some(y => y.name === x.name)) p.people.push({ role: x.role, name: x.name, phone: x.phone, src: "client" });
+    for (const d of c?.dress || []) p.dress.push({ ...d, src: "client" });
+    if (c?.parking) p.facts.push({ k: "חניה", v: c.parking, src: "client" });
+    if (!p.location || p.location === (oc?.address || "")) { p.location = c?.address || ""; $("#flc").value = p.location; }
+    if (p.autoSlug !== false) { p.slug = slugFor(); $("#fsl").value = p.slug; }
+    E.people.redraw(); E.dress.redraw(); E.facts.redraw();
+    toast(`נטענו הפרטים של ${c?.name || "הלקוח"}${c && !(c.contacts || []).length && !c.address ? " – בתיק הלקוח עוד אין פרטים" : ""}`);
+  };
+  let prevClient = p.clientId;
+  $("#fcl").addEventListener("change", e => { p.clientId = e.target.value; applyClient(prevClient); prevClient = p.clientId; changed(); });
+  $("#fdt").addEventListener("change", () => { if (p.autoSlug !== false) { p.slug = slugFor(); $("#fsl").value = p.slug; } });
+  $("#fsl").addEventListener("input", () => { p.autoSlug = false; });
+
+  const E = {};
+  E.keys = rowsEditor($("#e-keys"), p.keys, [{ k: "v", label: "ערך", ph: "09:30" }, { k: "l", label: "תיאור", ph: "הגעה והקמה" }], "cols-2", changed);
+  E.links = rowsEditor($("#e-links"), p.links, [{ k: "label", label: "שם הכפתור", ph: "תסריטים" }, { k: "url", label: "קישור", type: "url", ph: "https://" }], "cols-2", changed);
+  E.sched = rowsEditor($("#e-sched"), p.schedule, [{ k: "from", label: "מ־", type: "time" }, { k: "to", label: "עד", type: "time" }, { k: "title", label: "מה", ph: "סרטון 1 – …" },
+    { k: "kind", label: "סוג", type: "select", opts: [["video", "צילום"], ["broll", "B-roll"], ["setup", "הקמה/פירוק"], ["break", "הפסקה"], ["other", "אחר"]] },
+    { k: "scripts", label: "תסריטים", ph: "1-3" }, { k: "where", label: "איפה" }, { k: "who", label: "מי" }, { k: "note", label: "הערה" }], "cols-sched", changed);
+  E.facts = rowsEditor($("#e-facts"), p.facts, [{ k: "k", label: "כותרת", ph: "חניה" }, { k: "v", label: "פרט" }], "cols-2", changed);
+  E.people = rowsEditor($("#e-people"), p.people, [{ k: "role", label: "תפקיד" }, { k: "name", label: "שם" }, { k: "phone", label: "טלפון", type: "tel" }, { k: "note", label: "הערה (פנימי)" }], "cols-people", changed);
+  E.dress = rowsEditor($("#e-dress"), p.dress, [{ k: "title", label: "כותרת", ph: "מומלץ" }, { k: "items", label: "דגשים (שורה לכל דגש)", type: "area" }, { k: "no", label: "להימנע", type: "check" }], "cols-dress", changed);
+  E.props = rowsEditor($("#e-props"), p.props, [{ k: "item", label: "פריט" }, { k: "qty", label: "כמות" }, { k: "owner", label: "באחריות", type: "select", opts: [["client", "הלקוח"], ["prod", "ההפקה"]] }, { k: "note", label: "הערות" }], "cols-props", changed);
+  $("#a-keys").onclick = () => E.keys.add({ v: "", l: "" });
+  $("#a-links").onclick = () => E.links.add({ label: "", url: "" });
+  $("#a-sched").onclick = () => { const last = p.schedule[p.schedule.length - 1]; E.sched.add({ from: last?.to || "", to: "", title: "", kind: "video", where: last?.where || "", who: "", note: "" }); };
+  $("#a-facts").onclick = () => E.facts.add({ k: "", v: "" });
+  $("#a-people").onclick = () => E.people.add({ role: "", name: "", phone: "" });
+  $("#a-dress").onclick = () => E.dress.add({ title: "", items: "", no: false });
+  $("#a-props").onclick = () => E.props.add({ item: "", qty: "", owner: "client", note: "" });
+  $("#l-people").onclick = () => { const c = CLIENTS.find(x => x.id === p.clientId); (c?.contacts || []).forEach(x => { if (!p.people.some(y => y.name === x.name)) p.people.push({ role: x.role, name: x.name, phone: x.phone }); }); E.people.redraw(); changed(); };
+  $("#g-dress-load").onclick = async () => { const before = p.dress.length; p.dress.splice(0, p.dress.length, ...mergeDress(p.dress, await defaultDress(p.clientId))); E.dress.redraw(); if (p.dress.length > before) changed(); toast(p.dress.length > before ? "נטענו דגשי הלבוש" : "הדגשים כבר נמצאים"); };
+  if (!p.dress.length) { const dd = await defaultDress(p.clientId); if (dd.length && !p.dress.length) { p.dress.splice(0, 0, ...mergeDress([], dd)); E.dress.redraw(); changed(); toast("נטענו דגשי הלבוש הכלליים – לחצי שמירה"); } }
+  $("#l-dress").onclick = () => { const c = CLIENTS.find(x => x.id === p.clientId); (c?.dress || []).forEach(d => p.dress.push({ ...d })); E.dress.redraw(); changed(); };
+
+  // תסריטים
+  const drawScripts = () => {
+    $("#slist").innerHTML = p.scripts.map((s, i) => `<details class="sc" data-i="${i}"><summary><b>${s.n}</b><span class="t">${esc(s.title)}</span>${fb[s.n]?.v === "ok" ? '<span class="chip ok">אושר</span>' : fb[s.n]?.v === "cm" ? '<span class="chip cm">הערות</span>' : ""}</summary>
+      <div class="bd"><div class="f"><label>כותרת</label><input type="text" data-sk="title" value="${esc(s.title)}"></div>
+      <div class="f"><label>דגש הפקה (שורה לכל דגש)</label><textarea data-sk="notes" rows="2">${esc((s.notes || []).join("\n"))}</textarea></div>
+      <div class="f"><label>טיזרים (שורה לכל טיזר)</label><textarea data-sk="teasers" rows="3">${esc((s.teasers || []).join("\n"))}</textarea></div>
+      <div class="prev">${(s.blocks || []).map(b => b.type === "h" ? `<h5>${esc(b.text)}</h5>` : `<p>${esc(b.text)}</p>`).join("")}</div></div></details>`).join("");
+  };
+  $("#slist").addEventListener("input", e => {
+    const d = e.target.closest(".sc"); const k = e.target.dataset.sk; if (!d || !k) return;
+    const s = p.scripts[+d.dataset.i];
+    s[k] = k === "title" ? e.target.value : e.target.value.split("\n").map(x => x.trim()).filter(Boolean);
+    if (k === "title") d.querySelector(".t").textContent = e.target.value;
+    changed();
+  });
+  drawScripts();
+  const pasteEl = $("#paste");
+  pasteEl.addEventListener("focus", () => { if (pasteEl.textContent === "הדביקו כאן את מסמך התסריטים") pasteEl.textContent = ""; });
+  pasteEl.addEventListener("paste", async e => {
+    e.preventDefault();
+    const html = e.clipboardData.getData("text/html"), plain = e.clipboardData.getData("text/plain");
+    const parsed = window.parseScripts(html, plain);
+    if (!parsed.length) { toast("לא מצאתי תסריטים. ודאו שכל כותרת מתחילה במספר (1. …)"); return; }
+    if (p.scripts.length && !(await ask(`להחליף את ${p.scripts.length} התסריטים הקיימים ב־${parsed.length} תסריטים חדשים? אישורים קודמים של הלקוח יישארו לפי מספר התסריט.`, "להחליף"))) return;
+    p.scripts = parsed; drawScripts(); changed();
+    pasteEl.textContent = `נקלטו ${parsed.length} תסריטים ✓ (פתחו כל אחד לבדיקה, ואז שמירה)`;
+    $("#pinfo").textContent = `${parsed.length} תסריטים`;
+  });
+  $("#clrs")?.addEventListener("click", async () => { if (await ask("למחוק את כל התסריטים מההפקה?", "מחיקה", true)) { p.scripts = []; drawScripts(); changed(); $("#pinfo").textContent = "אין תסריטים"; } });
+
+
+  $("#afb").onclick = async () => {
+    const urls = $("#afl").value.split(/\s+/).map(x => x.trim()).filter(x => /^https:\/\//.test(x)), text = $("#aft").value.trim();
+    if (!urls.length && !text) { toast("הדביקו קישור למסמך או לגיליון, או טקסט"); return; }
+    const bad = urls.filter(u => !/docs\.google\.com\/(document|spreadsheets)\//.test(u));
+    if (bad.length) { toast("אפשר רק קישורים לגוגל דוקס או גוגל שיטס"); return; }
+    const has = p.schedule.length || p.scripts.length || p.props.length;
+    if (has && !(await ask("המילוי האוטומטי יחליף את הלו״ז, הצוות, הלבוש, האביזרים והתסריטים בפרטים מהמסמך. להמשיך?", "להמשיך"))) return;
+    if (dirty) await save();
+    $("#afb").disabled = true; $("#afs").textContent = "קורא את המסמך וממלא… (עד דקה)";
+    try {
+      const r = await api("autofill", { method: "POST", body: { urls, text, clientId: p.clientId } });
+      const d = r.details || {};
+      let best = [];
+      for (const dc of r.docs || (r.html ? [{ html: r.html }] : [])) { const sc = window.parseScripts(dc.html || "", dc.text || ""); if (sc.length > best.length) best = sc; }
+      if ((d.scripts || []).length) best = d.scripts.map(x => ({ n: x.n, title: x.title, blocks: (x.blocks || []).map(b => ({ type: b.type === "h" ? "h" : /למטרות ידע/.test(b.text) ? "disclaimer" : "p", text: b.text })), teasers: x.teasers || [], notes: x.notes || [] }));
+      if (best.length) p.scripts = best;
+      if (d.itemLabel) p.itemLabel = d.itemLabel; if (d.contentLabel) p.contentLabel = d.contentLabel;
+      for (const sn of d.scriptNotes || []) { const s = p.scripts.find(x => x.n === sn.n); if (s && !(s.notes || []).includes(sn.note)) s.notes = [...(s.notes || []), sn.note]; }
+      if (d.title) p.title = d.title;
+      if (d.date) p.date = d.date;
+      if (d.location) p.location = d.location;
+      for (const k of ["keys", "schedule", "props", "facts"]) if ((d[k] || []).length) p[k] = d[k];
+      p.dress = mergeDress(await defaultDress(p.clientId), (d.dress || []).map(x => ({ ...x, src: "doc" })));
+      for (const x of d.people || []) { const e = p.people.find(y => y.name === x.name); if (e) Object.assign(e, { role: e.role || x.role, phone: e.phone || x.phone }); else p.people.push(x); }
+      for (const l of d.links || []) if (/^https:\/\//.test(l.url) && !p.links.some(y => y.url === l.url)) p.links.push(l);
+      p.sourceUrls = urls; p.lastAutofill = { at: new Date().toISOString(), missing: d.missing || [] };
+      await api("productions/" + p.id, { method: "PUT", body: p });
+      dirty = false; toast(`מולא: ${p.scripts.length} תסריטים, ${p.schedule.length} שורות לו״ז, ${p.people.length} אנשי צוות`);
+      viewProduction(p.id);
+    } catch (e) { $("#afs").textContent = e.message; $("#afb").disabled = false; }
+  };
+  async function save() {
+    set("שומר…", true);
+    try {
+      const r = await api("productions/" + p.id, { method: "PUT", body: p });
+      p.slug = r.slug;
+      $("#plink").textContent = pubUrl(r); $("#cplink").dataset.copy = pubUrl(r);
+      set("נשמר ✓ " + new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }), false);
+    } catch (e) { set("השמירה נכשלה: " + e.message, true); }
+  }
+  $("#dup").onclick = async () => { if (dirty && !(await ask("יש שינויים שלא נשמרו. להמשיך בלי לשמור?", "להמשיך"))) return; const n = await api(`productions/${p.id}/duplicate`, { method: "POST" }); dirty = false; location.hash = "#/p/" + n.id; toast("נוצר עותק"); };
+  $("#del").onclick = async () => { if (!(await ask(`למחוק את "${p.title}" כולל תגובות הלקוח? אי אפשר לשחזר.`, "מחיקה", true))) return; await api("productions/" + p.id, { method: "DELETE" }); dirty = false; location.hash = "#/"; toast("נמחק"); };
+}
+
+// ---------- לקוחות ----------
+async function viewClients() {
+  shell("c", `<p>טוען…</p>`);
+  CLIENTS = await api("clients");
+  $("#main").innerHTML = `<div class="bar"><h1>לקוחות</h1><a class="btn solid" href="#/clients/new">+ לקוח חדש</a></div>
+   <div class="grid">${CLIENTS.length ? CLIENTS.map(c => `<a class="pc" href="#/clients/${esc(c.id)}" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center;gap:14px">
+     ${c.logo ? `<img class="logo-prev" src="${esc(c.logo)}" alt="">` : `<div class="logo-prev" style="display:grid;place-items:center;font-weight:900;font-size:24px;width:64px">${esc(c.name[0] || "")}</div>`}
+     <div><h3>${esc(c.name)}</h3><div class="dt">${(c.contacts || []).length} אנשי קשר</div></div></a>`).join("") : `<div class="empty">עוד אין לקוחות.</div>`}</div>`;
+}
+
+async function viewClient(id) {
+  shell("c", `<p>טוען…</p>`);
+  CLIENTS = await api("clients");
+  const isNew = id === "new";
+  const c = isNew ? { id: crypto.randomUUID(), name: "", slug: "", logo: "", contacts: [], dress: [], address: "", parking: "", driveUrl: "", notes: "" } : JSON.parse(JSON.stringify(CLIENTS.find(x => x.id === id) || {}));
+  if (!c.id) { $("#main").innerHTML = `<div class="empty">הלקוח לא נמצא.</div>`; return; }
+  c.contacts = c.contacts || []; c.dress = c.dress || [];
+  $("#main").innerHTML = `<div class="bar"><div><a href="#/clients" style="color:var(--mute);text-decoration:none">← כל הלקוחות</a><h1>${isNew ? "לקוח חדש" : esc(c.name)}</h1></div>${isNew ? "" : `<button class="btn sm danger" id="cdel">מחיקה</button>`}</div>
+   <div class="panel"><h2>פרטי הלקוח</h2><div class="fields">
+    <div class="f"><label for="cn">שם הלקוח</label><input type="text" id="cn" value="${esc(c.name)}" required></div>
+    <div class="f"><label for="cs">שם קצר לקישור (באנגלית)</label><input type="text" id="cs" value="${esc(c.slug)}" dir="ltr" placeholder="bits-of-gold"></div>
+    <div class="f"><label for="ca">כתובת קבועה לצילומים</label><input type="text" id="ca" value="${esc(c.address)}"></div>
+    <div class="f"><label for="cp">חניה והגעה</label><input type="text" id="cp" value="${esc(c.parking)}"></div>
+    <div class="f"><label for="cd">תיקיית הלקוח (דרייב)</label><input type="url" id="cd" value="${esc(c.driveUrl)}" dir="ltr" placeholder="https://drive.google.com/…"></div>
+    <div class="f"><label for="cl">לוגו</label><div style="display:flex;gap:10px;align-items:center"><img id="clp" class="logo-prev" src="${esc(c.logo)}" alt="" ${c.logo ? "" : "hidden"}><input type="file" id="cl" accept="image/*"></div></div>
+    <div class="f wide"><label for="cno">הערות פנימיות (העדפות, מתחרים, צבעים אסורים…)</label><textarea id="cno">${esc(c.notes)}</textarea></div>
+   </div></div>
+   <div class="panel"><h2>אנשי קשר</h2><div class="rows" id="e-ct"></div><button class="btn sm add" id="a-ct">+ איש קשר</button></div>
+   <div class="panel"><h2>דגשי לבוש קבועים</h2><p class="hint">נטענים אוטומטית לכל הפקה חדשה של הלקוח.</p><div class="rows" id="e-cdr"></div><button class="btn sm add" id="a-cdr">+ כרטיס</button></div>`;
+  const set = saveBar(isNew ? "לקוח חדש – עוד לא נשמר" : "הכל שמור", save);
+  const changed = () => set("יש שינויים שלא נשמרו", true);
+  const bind = (sel, key) => $(sel).addEventListener("input", e => { c[key] = e.target.value; changed(); });
+  bind("#cn", "name"); bind("#cs", "slug"); bind("#ca", "address"); bind("#cp", "parking"); bind("#cd", "driveUrl"); bind("#cno", "notes");
+  const ct = rowsEditor($("#e-ct"), c.contacts, [{ k: "role", label: "תפקיד" }, { k: "name", label: "שם" }, { k: "phone", label: "טלפון", type: "tel" }, { k: "email", label: "מייל", type: "email" }], "cols-people", changed);
+  const dr = rowsEditor($("#e-cdr"), c.dress, [{ k: "title", label: "כותרת" }, { k: "items", label: "דגשים (שורה לכל דגש)", type: "area" }, { k: "no", label: "להימנע", type: "check" }], "cols-dress", changed);
+  $("#a-ct").onclick = () => ct.add({ role: "", name: "", phone: "", email: "" });
+  $("#a-cdr").onclick = () => dr.add({ title: "", items: "", no: false });
+  $("#cl").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = await createImageBitmap(f);
+    const s = Math.min(1, 360 / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    c.logo = cv.toDataURL("image/png");
+    if (c.logo.length > 300000) c.logo = cv.toDataURL("image/jpeg", .85);
+    $("#clp").src = c.logo; $("#clp").hidden = false; changed();
+  });
+  async function save() {
+    if (!c.name.trim()) { toast("חסר שם לקוח"); $("#cn").focus(); return; }
+    set("שומר…", true);
+    try { await api("clients/" + c.id, { method: "PUT", body: c }); set("נשמר ✓", false); if (isNew) location.hash = "#/clients/" + c.id; }
+    catch (e) { set("השמירה נכשלה: " + e.message, true); }
+  }
+  $("#cdel")?.addEventListener("click", async () => {
+    if (!(await ask(`למחוק את ${c.name}?`, "מחיקה", true))) return;
+    try { await api("clients/" + c.id, { method: "DELETE" }); dirty = false; location.hash = "#/clients"; } catch (e) { toast(e.message); }
+  });
+}
+
+
+// ---------- מסמך הפקה כללי ----------
+function htmlToMd(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const bold = el => { const fw = el.style?.fontWeight; return el.tagName === "STRONG" || (el.tagName === "B" && fw !== "normal") || fw === "bold" || parseInt(fw, 10) >= 600; };
+  const inl = el => [...el.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.nodeType === 1 ? (bold(n) && n.textContent.trim() ? `**${n.textContent.trim()}** ` : inl(n)) : "").join("").replace(/\s+/g, " ").replace(/\*\*\s*\*\*/g, "").trim();
+  const out = [];
+  doc.body.querySelectorAll("h1,h2,h3,h4,p,li,hr").forEach(el => {
+    if (el.tagName !== "HR" && (el.closest("li") !== el && el.closest("li")) ) return;
+    if (el.tagName === "HR") { out.push("---"); return; }
+    const t = inl(el); if (!t) return;
+    if (/^H[1-4]$/.test(el.tagName)) out.push("\n" + "#".repeat(+el.tagName[1]) + " " + t.replace(/\*\*/g, ""));
+    else if (el.tagName === "LI") out.push((el.parentElement.tagName === "OL" ? "1. " : "- ") + t);
+    else out.push(t);
+  });
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+async function viewGeneral() {
+  shell("g", `<p>טוען…</p>`);
+  const g = await api("settings");
+  for (const k of ["dress", "facts", "keys", "links", "people"]) g[k] = g[k] || [];
+  $("#main").innerHTML = `<div class="bar"><div><h1>מסמך הפקה כללי</h1><p style="color:var(--mute);margin:4px 0 0">הכללים הקבועים של Getting Reach לכל יום צילום. כל מה שכאן נכנס אוטומטית לכל הפקה חדשה, לכל לקוח.</p></div></div>
+   <div class="panel" style="border:2px solid var(--wood)"><h2>המסמך הכללי בגוגל דוקס</h2><p class="hint">אם יש לכם מסמך קבוע עם נהלי יום צילום, הדביקו אותו כאן. Claude יקרא אותו בכל מילוי אוטומטי, וגם אפשר למלא ממנו את הדגשים למטה.</p>
+    <div class="fields"><div class="f wide"><label for="gdu">קישור למסמך</label><input type="url" id="gdu" dir="ltr" placeholder="https://docs.google.com/document/d/…" value="${esc(g.docUrl || "")}"></div></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn solid" id="gaf" type="button">מילוי הדגשים מהמסמך</button><span id="gas" style="color:var(--mute)"></span></div></div>
+   <div class="panel"><h2>המדריך ללקוח – "איך זה עובד"</h2><p class="hint">הטקסט הזה מופיע בכל דף לקוח בלשונית "איך זה עובד". כותרות: # / ## / ###, רשימה: שורה שמתחילה ב־"-", הדגשה: **מילה**. אפשר למלא אותו מהקישור למעלה.</p>
+    <textarea id="ggd" rows="18" style="font-size:15px;line-height:1.6">${esc(g.guide || "")}</textarea></div>
+   <div class="panel"><h2>דגשי לבוש קבועים</h2><p class="hint">נכנסים לכל הפקה חדשה. ללקוח עם דגשים משלו, יתווספו גם הדגשים שלו.</p><div class="rows" id="g-dress"></div><button class="btn sm add" id="ga-dress">+ כרטיס</button></div>
+   <div class="panel"><h2>פרטים קבועים</h2><p class="hint">למשל: הפקה – גטינג ריץ' בע״מ · תהליך אישור – גרסה ראשונה תוך 5–7 ימי עסקים, סבב תיקונים אחד.</p><div class="rows" id="g-facts"></div><button class="btn sm add" id="ga-facts">+ פרט</button></div>
+   <div class="panel"><h2>נתונים בולטים קבועים</h2><p class="hint">מופיעים בראש כל דף. ערך ריק = ימולא בכל הפקה.</p><div class="rows" id="g-keys"></div><button class="btn sm add" id="ga-keys">+ נתון</button></div>
+   <div class="panel"><h2>צוות קבוע</h2><p class="hint">מי שמגיע לכל הפקה (מפיקה, צלם…).</p><div class="rows" id="g-people"></div><button class="btn sm add" id="ga-people">+ איש צוות</button></div>
+   <div class="panel"><h2>קישורים קבועים</h2><div class="rows" id="g-links"></div><button class="btn sm add" id="ga-links">+ קישור</button></div>`;
+  const set = saveBar("הכל שמור", save);
+  const changed = () => set("יש שינויים שלא נשמרו", true);
+  $("#gdu").addEventListener("input", e => { g.docUrl = e.target.value.trim(); changed(); });
+  $("#ggd").addEventListener("input", e => { g.guide = e.target.value; changed(); });
+  const E = {
+    dress: rowsEditor($("#g-dress"), g.dress, [{ k: "title", label: "כותרת" }, { k: "items", label: "דגשים (שורה לכל דגש)", type: "area" }, { k: "no", label: "להימנע", type: "check" }], "cols-dress", changed),
+    facts: rowsEditor($("#g-facts"), g.facts, [{ k: "k", label: "כותרת" }, { k: "v", label: "פרט" }], "cols-2", changed),
+    keys: rowsEditor($("#g-keys"), g.keys, [{ k: "v", label: "ערך" }, { k: "l", label: "תיאור" }], "cols-2", changed),
+    people: rowsEditor($("#g-people"), g.people, [{ k: "role", label: "תפקיד" }, { k: "name", label: "שם" }, { k: "phone", label: "טלפון", type: "tel" }, { k: "note", label: "הערה" }], "cols-people", changed),
+    links: rowsEditor($("#g-links"), g.links, [{ k: "label", label: "שם הכפתור" }, { k: "url", label: "קישור", type: "url" }], "cols-2", changed)
+  };
+  $("#ga-dress").onclick = () => E.dress.add({ title: "", items: "", no: false });
+  $("#ga-facts").onclick = () => E.facts.add({ k: "", v: "" });
+  $("#ga-keys").onclick = () => E.keys.add({ v: "", l: "" });
+  $("#ga-people").onclick = () => E.people.add({ role: "", name: "", phone: "" });
+  $("#ga-links").onclick = () => E.links.add({ label: "", url: "" });
+  $("#gaf").onclick = async () => {
+    if (!g.docUrl) { toast("הדביקו קישור למסמך"); return; }
+    if ((g.dress.length || g.facts.length) && !(await ask("להחליף את הדגשים והפרטים הקבועים במה שכתוב במסמך?", "להחליף"))) return;
+    $("#gaf").disabled = true; $("#gas").textContent = "קורא את המסמך… (עד דקה)";
+    try {
+      const r = await api("autofill", { method: "POST", body: { prodUrl: g.docUrl, general: true } });
+      const d = r.details || {};
+      if (r.html) { g.guide = htmlToMd(r.html); $("#ggd").value = g.guide; }
+      for (const k of ["dress", "facts", "keys", "people"]) if ((d[k] || []).length) { g[k].splice(0, g[k].length, ...d[k]); E[k].redraw(); }
+      changed(); $("#gas").textContent = "מולא – בדקו ושמרו";
+    } catch (e) { $("#gas").textContent = e.message; }
+    $("#gaf").disabled = false;
+  };
+  async function save() {
+    set("שומר…", true);
+    try { await api("settings", { method: "PUT", body: g }); SETTINGS = g; set("נשמר ✓", false); } catch (e) { set("השמירה נכשלה: " + e.message, true); }
+  }
+}
+
+
+// ---------- דוחות (מצגות סיכום ללקוח) ----------
+const deckUrl = r => window.GR_DEMO ? new URL("deck.html?t=" + r.token, location.href).href : `${location.origin}/r/${r.token}/${r.slug}`;
+const SLIDE_TYPES = [["cover", "שער"], ["kpis", "מספרים גדולים"], ["chart", "גרף לפי זמן"], ["bars", "השוואה (פסים)"], ["media", "סרטונים / קריאייטיב"], ["columns", "עמודות (עבד / פחות)"], ["list", "רשימה ממוספרת"], ["statement", "מספר ענק"], ["stats", "רשתות: מספר ענק + אייקונים"], ["section", "מעבר בין חלקים"], ["closing", "סיום"]];
+const TYPE_NAME = Object.fromEntries(SLIDE_TYPES);
+// השורות בעורך: כל שורה = פריט, שדות מופרדים ב-|
+const ITEM_FORMAT = {
+  kpis: { hint: "ערך | תיאור | שורה קטנה (לא חובה)", to: x => [x.v, x.l, x.sub].filter(v => v != null && v !== "").join(" | "), from: a => ({ v: a[0] || "", l: a[1] || "", sub: a[2] || "" }) },
+  bars: { hint: "תווית | מספר | טקסט מוצג (לא חובה)", to: x => [x.label, x.value, x.display].filter(v => v != null && v !== "").join(" | "), from: a => ({ label: a[0] || "", value: parseFloat(String(a[1] || "0").replace(/[^\d.\-]/g, "")) || 0, display: a[2] || a[1] || "" }) },
+  list: { hint: "כותרת | הסבר | מתי (לא חובה)", to: x => [x.title, x.text, x.when].filter(v => v != null && v !== "").join(" | "), from: a => ({ title: a[0] || "", text: a[1] || "", when: a[2] || "" }) },
+  stats: { hint: "ערך | תיאור | אייקון: like / comment / save / share / follow / view / play", to: x => [x.v, x.l, x.icon].filter(v => v != null && v !== "").join(" | "), from: a => ({ v: a[0] || "", l: a[1] || "", icon: (a[2] || "").toLowerCase() }) },
+  media: { hint: "שם הסרטון | מספר בולט | למה עבד | קישור", to: x => [x.title, x.metric, x.note, x.url].map(v => v ?? "").join(" | ").replace(/( \| )+$/, ""), from: a => ({ title: a[0] || "", metric: a[1] || "", note: a[2] || "", url: a[3] || "" }) }
+};
+const linesOf = t => String(t || "").split("\n").map(l => l.trim()).filter(Boolean);
+
+async function viewReports() {
+  shell("r", `<p>טוען…</p>`);
+  const [list, clients] = await Promise.all([api("reports"), api("clients")]); CLIENTS = clients;
+  const cname = id => CLIENTS.find(c => c.id === id)?.name || "ללא לקוח";
+  $("#main").innerHTML = `<div class="bar"><div><h1>דוחות</h1><p style="color:var(--mute);margin:4px 0 0">מצגות סיכום ללקוחות: כותבים את העיקרים, Claude בונה מצגת ממותגת עם קישור.</p></div><div class="filters"><select id="rc" style="width:12em">${CLIENTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select><button class="btn solid" id="newr">+ דוח חדש</button></div></div>
+   <div class="grid" id="rlist">${list.length ? list.map(r => `<div class="pc"><div class="cl">${esc(cname(r.clientId))}</div><h3>${esc(r.title)}</h3><div class="dt">${r.slides} שקפים${r.hidden ? " · מוסתר" : ""}</div>
+     <div class="row"><a class="btn sm solid" href="#/reports/${esc(r.id)}">עריכה</a><button class="btn sm" data-copy="${esc(deckUrl(r))}">העתקת קישור</button><a class="btn sm ghost preview" href="${esc(deckUrl(r))}" target="_blank" rel="noopener">צפייה</a><button class="btn sm danger" data-delr="${esc(r.id)}" data-t="${esc(r.title)}">מחיקה</button></div></div>`).join("") : `<div class="empty">עוד אין דוחות. בוחרים לקוח ולוחצים "+ דוח חדש".</div>`}</div>`;
+  $("#newr").onclick = async () => {
+    if (!CLIENTS.length) { toast("קודם מוסיפים לקוח"); location.hash = "#/clients/new"; return; }
+    const cid = $("#rc").value, c = CLIENTS.find(x => x.id === cid);
+    const r = await api("reports", { method: "POST", body: { clientId: cid, title: "סיכום שנתי", kind: "סיכום שנתי", slug: (c?.slug || "report") + "-summary", notes: "", urls: [], slides: [] } });
+    location.hash = "#/reports/" + r.id;
+  };
+  $("#rlist").addEventListener("click", async e => {
+    const b = e.target.closest("[data-delr]"); if (!b) return;
+    if (!(await ask(`למחוק את הדוח "${b.dataset.t}"? אי אפשר לשחזר.`, "מחיקה", true))) return;
+    await api("reports/" + b.dataset.delr, { method: "DELETE" }); toast("נמחק"); viewReports();
+  });
+}
+
+async function viewReport(id) {
+  document.querySelectorAll(".savebar").forEach(x => x.remove());
+  shell("r", `<p>טוען…</p>`);
+  const [r, clients] = await Promise.all([api("reports/" + id), api("clients")]); CLIENTS = clients;
+  r.slides = r.slides || []; r.urls = r.urls || [];
+  $("#main").innerHTML = `<div class="bar"><div><a href="#/reports" style="color:var(--mute);text-decoration:none">← כל הדוחות</a>
+     <label for="rtitle" style="display:block;font-size:13.5px;color:var(--mute);font-weight:700;margin-top:6px">שם הדוח</label><input id="rtitle" class="tin" type="text" value="${esc(r.title)}"></div></div>
+   <div class="linkbox"><b>הקישור ללקוח:</b><code id="rlink">${esc(deckUrl(r))}</code><button class="btn sm solid" data-copy="${esc(deckUrl(r))}">העתקה</button><a class="btn sm preview" href="${esc(deckUrl(r))}" target="_blank" rel="noopener">פתיחה</a></div>
+   <div class="panel" style="border:2px solid var(--wood)"><h2>בנייה עם Claude</h2><p class="hint">כותבים את העיקרים בנקודות (מה עשינו, מספרים, מה עבד, מה למדנו, יעדים לשנה הבאה, צעדים הבאים). אפשר להוסיף קישורים לגוגל שיטס/דוקס עם נתונים. Claude בונה מזה מצגת – ואחר כך אפשר לערוך כל שקף.</p>
+    <div class="fields"><div class="f"><label for="rcl">לקוח</label><select id="rcl">${CLIENTS.map(c => `<option value="${esc(c.id)}" ${c.id === r.clientId ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
+    <div class="f"><label for="rkind">סוג הדוח</label><select id="rkind">${["סיכום שנתי", "סיכום רבעוני", "סיכום חודשי", "סיכום קמפיין", "הצעת אסטרטגיה"].map(k => `<option ${k === r.kind ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+    <div class="f wide"><label for="rnotes">העיקרים</label><textarea id="rnotes" rows="12" placeholder="• השנה עשינו 9 הפקות יוטיוב, 120 סרטונים קצרים&#10;• צפיות: ינואר 40K, פברואר 55K…&#10;• הסרטון שהכי עבד: …, כי…&#10;• מה למדנו: …&#10;• 2027: יעד …, רעיונות: …&#10;• צעדים הבאים: …">${esc(r.notes || "")}</textarea></div>
+    <div class="f wide"><label for="rurls">קישורים לנתונים (לא חובה) – קישור בכל שורה</label><textarea id="rurls" rows="2" dir="ltr">${esc(r.urls.join("\n"))}</textarea></div></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn solid" id="rbuild" type="button">בניית המצגת</button><span id="rbs" style="color:var(--mute)"></span></div>
+    ${(r.missing || []).length ? `<p class="hint" style="margin:12px 0 0"><b style="color:var(--warn)">כדאי להוסיף:</b> ${esc(r.missing.join(" · "))}</p>` : ""}</div>
+   <div class="panel"><h2>פרטים</h2><div class="fields">
+    <div class="f"><label for="rnote">שורת תחתית במצגת</label><input type="text" id="rnote" value="${esc(r.dataNote || "")}" placeholder="הנתונים נכונים ל-30.11.2026"></div>
+    <div class="f"><label for="rslug">סוף הקישור (באנגלית)</label><input type="text" id="rslug" dir="ltr" value="${esc(r.slug)}"></div>
+    <div class="f"><label for="rhid">מצב</label><select id="rhid"><option value="">גלוי ללקוח</option><option value="1" ${r.hidden ? "selected" : ""}>מוסתר (טיוטה)</option></select></div></div></div>
+   <div class="panel"><h2>שקפים (<span id="scount">${r.slides.length}</span>)</h2><p class="hint">לוחצים על שקף כדי לערוך. בשדות של פריטים: שורה לכל פריט, והחלקים מופרדים בקו "|".</p><div id="slides"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><select id="ntype" style="width:14em">${SLIDE_TYPES.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select><button class="btn sm" id="addslide">+ הוספת שקף</button></div></div>`;
+  const set = saveBar("הכל שמור", save, `<a class="btn preview" href="${esc(deckUrl(r))}" target="_blank" rel="noopener">צפייה במצגת</a>`);
+  const changed = () => set("יש שינויים שלא נשמרו", true);
+  const bindR = (sel, k, f = v => v) => $(sel).addEventListener("input", e => { r[k] = f(e.target.value); changed(); });
+  bindR("#rtitle", "title"); bindR("#rnotes", "notes"); bindR("#rnote", "dataNote"); bindR("#rslug", "slug"); bindR("#rkind", "kind"); bindR("#rcl", "clientId");
+  bindR("#rurls", "urls", v => v.split(/\s+/).filter(x => /^https:\/\//.test(x)));
+  $("#rhid").addEventListener("change", e => { r.hidden = !!e.target.value; changed(); });
+
+  const field = (i, k, label, v, wide, ph) => `<div class="f ${wide ? "wide" : ""}"><label for="s${i}${k}">${label}</label><input type="text" id="s${i}${k}" data-k="${k}" value="${esc(v ?? "")}" ${ph ? `placeholder="${esc(ph)}"` : ""}></div>`;
+  const area = (i, k, label, v, ph) => `<div class="f wide"><label for="s${i}${k}">${label}</label><textarea id="s${i}${k}" data-k="${k}" rows="4" ${ph ? `placeholder="${esc(ph)}"` : ""}>${esc(v ?? "")}</textarea></div>`;
+  function slideForm(s, i) {
+    let f = `<div class="fields">${field(i, "kicker", "תווית קטנה", s.kicker, false, "השנה שהייתה · צמיחה")}${field(i, "title", "כותרת (תובנה)", s.title, true)}${field(i, "accent", "חלק מהכותרת להדגשה בצבע", s.accent)}${field(i, "text", "שורת הסבר", s.text, true)}`;
+    if (s.type === "statement" || s.type === "stats") f += field(i, "big", "המספר הענק", s.big);
+    if (s.type === "stats") f += field(i, "bigLabel", "מה המספר הענק", s.bigLabel);
+    f += `<div class="f"><label for="s${i}soc">עיצוב</label><select id="s${i}soc" data-k="social"><option value="">רגיל (בהיר)</option><option value="1" ${s.social ? "selected" : ""}>רשתות – כהה עם אימוג׳ים</option></select></div>`;
+    if (ITEM_FORMAT[s.type]) f += area(i, "_items", "פריטים – " + ITEM_FORMAT[s.type].hint, (s.items || []).map(ITEM_FORMAT[s.type].to).join("\n"));
+    if (s.type === "columns") f += area(i, "_cols", "עמודות – שורה לכל עמודה: כותרת | good/bad | פריט; פריט; פריט", (s.cols || []).map(c => [c.title, c.tone || "neutral", (c.items || []).join("; ")].join(" | ")).join("\n"));
+    if (s.type === "chart") f += `<div class="f"><label for="s${i}ct">סוג גרף</label><select id="s${i}ct" data-k="chartType"><option value="line" ${s.chartType !== "bar" ? "selected" : ""}>קו</option><option value="bar" ${s.chartType === "bar" ? "selected" : ""}>עמודות</option></select></div>${field(i, "prefix", "לפני המספר (למשל ₪)", s.prefix)}${field(i, "suffix", "אחרי המספר (למשל %)", s.suffix)}${area(i, "_series", "נתונים – שורה לכל נקודה: תווית | מספר", (s.labels || []).map((l, k) => `${l} | ${(s.values || [])[k] ?? ""}`).join("\n"), "ינו | 5543")}`;
+    f += field(i, "footnote", "הערת שוליים / מקור", s.footnote, true) + `</div>`;
+    return f;
+  }
+  function drawSlides() {
+    $("#scount").textContent = r.slides.length;
+    $("#slides").innerHTML = r.slides.map((s, i) => `<details class="slc" data-i="${i}"><summary><span class="no">${i + 1}</span><span class="ty">${esc(TYPE_NAME[s.type] || s.type)}</span><span class="tt">${esc(s.title || s.big || "")}</span></summary>
+      <div class="bd"><div class="ctl2"><select data-k="type" style="width:13em">${SLIDE_TYPES.map(([k, l]) => `<option value="${k}" ${k === s.type ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <button class="btn sm ghost" data-a="up">↑ למעלה</button><button class="btn sm ghost" data-a="down">↓ למטה</button><button class="btn sm ghost" data-a="dup">שכפול</button><button class="btn sm danger" data-a="del">מחיקה</button></div>
+      ${slideForm(s, i)}</div></details>`).join("") || `<div class="empty">עוד אין שקפים. כותבים את העיקרים למעלה ולוחצים "בניית המצגת".</div>`;
+  }
+  $("#slides").addEventListener("input", e => {
+    const d = e.target.closest(".slc"), k = e.target.dataset.k; if (!d || !k) return;
+    const s = r.slides[+d.dataset.i], v = e.target.value;
+    if (k === "_items") s.items = linesOf(v).map(l => ITEM_FORMAT[s.type].from(l.split("|").map(x => x.trim())));
+    else if (k === "_cols") s.cols = linesOf(v).map(l => { const a = l.split("|").map(x => x.trim()); return { title: a[0] || "", tone: ["good", "bad"].includes(a[1]) ? a[1] : "neutral", items: (a[2] || "").split(";").map(x => x.trim()).filter(Boolean) }; });
+    else if (k === "_series") { const rows = linesOf(v).map(l => l.split("|").map(x => x.trim())); s.labels = rows.map(a => a[0]); s.values = rows.map(a => parseFloat(String(a[1] || "0").replace(/[^\d.\-]/g, "")) || 0); }
+    else if (k === "social") { s.social = !!v; }
+    else if (k === "type") { s.type = v; const open = d.open; drawSlides(); document.querySelector(`.slc[data-i="${d.dataset.i}"]`).open = open; }
+    else { s[k] = v; if (k === "title") d.querySelector(".tt").textContent = v; }
+    changed();
+  });
+  $("#slides").addEventListener("change", e => { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+  $("#slides").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return; e.preventDefault();
+    const i = +b.closest(".slc").dataset.i, a = b.dataset.a;
+    if (a === "del" && !(await ask("למחוק את השקף?", "מחיקה", true))) return;
+    if (a === "del") r.slides.splice(i, 1);
+    if (a === "dup") r.slides.splice(i + 1, 0, JSON.parse(JSON.stringify(r.slides[i])));
+    if (a === "up" && i > 0) [r.slides[i - 1], r.slides[i]] = [r.slides[i], r.slides[i - 1]];
+    if (a === "down" && i < r.slides.length - 1) [r.slides[i + 1], r.slides[i]] = [r.slides[i], r.slides[i + 1]];
+    drawSlides(); changed();
+  });
+  $("#addslide").onclick = () => { r.slides.push({ type: $("#ntype").value, title: "" }); drawSlides(); document.querySelector(".slc:last-child").open = true; changed(); };
+  drawSlides();
+
+  $("#rbuild").onclick = async () => {
+    if (!(r.notes || "").trim() && !r.urls.length) { toast("כתבי קודם את העיקרים"); $("#rnotes").focus(); return; }
+    if (r.slides.length && !(await ask(`לבנות מחדש? ${r.slides.length} השקפים הקיימים יוחלפו.`, "לבנות מחדש", true))) return;
+    $("#rbuild").disabled = true; $("#rbs").textContent = "Claude בונה את המצגת… (עד דקה וחצי)";
+    try {
+      const d = await api("reports/build", { method: "POST", body: { text: r.notes, urls: r.urls, clientId: r.clientId, kind: r.kind } });
+      r.slides = d.slides || []; if (d.title) r.title = d.title; if (d.dataNote) r.dataNote = d.dataNote; r.missing = d.missing || [];
+      await api("reports/" + r.id, { method: "PUT", body: r }); dirty = false;
+      toast(`נבנו ${r.slides.length} שקפים`); viewReport(r.id);
+    } catch (e) { $("#rbs").textContent = e.message; $("#rbuild").disabled = false; }
+  };
+  async function save() {
+    set("שומר…", true);
+    try { const n = await api("reports/" + r.id, { method: "PUT", body: r }); r.slug = n.slug; $("#rlink").textContent = deckUrl(n); set("נשמר ✓", false); }
+    catch (e) { set("השמירה נכשלה: " + e.message, true); }
+  }
+}
+
+// ---------- ניתוב ----------
+async function route() {
+  lastHash = location.hash;
+  document.querySelectorAll(".savebar").forEach(x => x.remove());
+  dirty = false; currentSave = null;
+  if (!ME) { try { ME = (await api("me")).name; } catch (e) { return; } }
+  const h = location.hash.replace(/^#\/?/, "").split("/");
+  try {
+    if (h[0] === "p" && h[1]) await viewProduction(h[1]);
+    else if (h[0] === "clients" && h[1]) await viewClient(h[1]);
+    else if (h[0] === "clients") await viewClients();
+    else if (h[0] === "general") await viewGeneral();
+    else if (h[0] === "reports" && h[1]) await viewReport(h[1]);
+    else if (h[0] === "reports") await viewReports();
+    else await viewProductions();
+    scrollTo(0, 0);
+  } catch (e) { if (e.message !== "לא מחובר") toast(e.message); }
+}
+
+addEventListener("hashchange", async () => {
+  if (location.hash === lastHash) return;
+  if (dirty) { const target = location.hash; history.replaceState(null, "", lastHash || "#/"); if (!(await ask("יש שינויים שלא נשמרו. לעזוב בלי לשמור?", "לעזוב", true))) return; dirty = false; history.replaceState(null, "", target); }
+  lastHash = location.hash; route();
+});
+route();
+}
+</script>
+</body>
+</html>
